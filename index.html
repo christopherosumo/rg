@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DCR - Daily Construction Reports</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>RG CONSTRUCTION</h1>
+            <p class="tagline">Daily Construction Reports & Project Management</p>
+            <p id="currentDate"></p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Tab Navigation -->
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('daily')">Daily Entry</button>
+            <button class="tab-btn" onclick="switchTab('reports')">Reports</button>
+            <button class="tab-btn" onclick="switchTab('analytics')">Analytics</button>
+        </div>
+
+        <!-- Daily Entry Tab -->
+        <div id="daily" class="tab-content active">
+            <div class="card">
+                <div class="card-header">New Daily Report</div>
+                <div id="successMessage"></div>
+                
+                <form id="dailyForm">
+                    <!-- Basic Info -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Date</label>
+                            <input type="date" class="form-input" id="reportDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Project</label>
+                            <input type="text" class="form-input" id="project" placeholder="Project name" required>
+                        </div>
+                    </div>
+
+                    <!-- Weather -->
+                    <div class="card-header" style="margin-top: 1.5rem;">Weather</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Condition</label>
+                            <select class="form-select" id="weatherCondition">
+                                <option>Clear</option>
+                                <option>Partly Cloudy</option>
+                                <option>Cloudy</option>
+                                <option>Rain</option>
+                                <option>Heavy Rain</option>
+                                <option>Snow</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Temperature (°F)</label>
+                            <input type="number" class="form-input" id="temperature" placeholder="75">
+                        </div>
+                    </div>
+
+                    <!-- Workforce -->
+                    <div class="card-header" style="margin-top: 1.5rem;">Workforce</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Total Workers</label>
+                            <input type="number" class="form-input" id="totalWorkers" placeholder="0" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Total Hours</label>
+                            <input type="number" class="form-input" id="laborHours" placeholder="0" min="0" step="0.5">
+                        </div>
+                    </div>
+
+                    <!-- Equipment -->
+                    <div class="card-header" style="margin-top: 1.5rem;">Equipment</div>
+                    <div class="form-group">
+                        <label class="form-label">Equipment Used</label>
+                        <input type="text" class="form-input" id="equipment" placeholder="e.g., Excavator (8hrs), Crane (4hrs)">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Total Equipment Hours</label>
+                        <input type="number" class="form-input" id="equipmentHours" placeholder="0" min="0" step="0.5">
+                    </div>
+
+                    <!-- Activities -->
+                    <div class="card-header" style="margin-top: 1.5rem;">Work Activities</div>
+                    <div class="form-group">
+                        <label class="form-label">Work Completed</label>
+                        <textarea class="form-textarea" id="workCompleted" placeholder="Describe work completed today..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Progress (%)</label>
+                        <input type="number" class="form-input" id="progress" placeholder="0" min="0" max="100">
+                    </div>
+
+                    <!-- Materials -->
+                    <div class="card-header" style="margin-top: 1.5rem;">Materials</div>
+                    <div class="form-group">
+                        <label class="form-label">Materials Delivered</label>
+                        <textarea class="form-textarea" id="materials" placeholder="List materials delivered today..."></textarea>
+                    </div>
+
+                    <!-- Safety -->
+                    <div class="card-header" style="margin-top: 1.5rem;">Safety</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Safety Incidents</label>
+                            <input type="number" class="form-input" id="incidents" placeholder="0" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Inspections</label>
+                            <input type="number" class="form-input" id="inspections" placeholder="0" min="0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Safety Notes</label>
+                        <textarea class="form-textarea" id="safetyNotes" placeholder="Any safety concerns or notes..."></textarea>
+                    </div>
+
+                    <!-- Delays -->
+                    <div class="card-header" style="margin-top: 1.5rem;">Delays & Issues</div>
+                    <div class="form-group">
+                        <label class="form-label">Delays</label>
+                        <textarea class="form-textarea" id="delays" placeholder="Describe any delays or issues..."></textarea>
+                    </div>
+
+                    <!-- Visitors -->
+                    <div class="form-group">
+                        <label class="form-label">Visitors</label>
+                        <input type="text" class="form-input" id="visitors" placeholder="List any site visitors...">
+                    </div>
+
+                    <!-- Custom Fields -->
+                    <div class="card-header" style="margin-top: 1.5rem;">Custom Fields</div>
+                    <div id="customFieldsContainer"></div>
+                    <button type="button" class="btn btn-secondary btn-small" onclick="addCustomField()">+ Add Custom Field</button>
+
+                    <!-- Submit -->
+                    <div style="margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary btn-block">Save Daily Report</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports" class="tab-content">
+            <div class="card">
+                <div class="card-header">Daily Reports History</div>
+                <div id="reportsList"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Generate Report</div>
+                
+                <div class="date-range">
+                    <div class="form-group">
+                        <label class="form-label">Start Date</label>
+                        <input type="date" class="form-input" id="reportStartDate">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">End Date</label>
+                        <input type="date" class="form-input" id="reportEndDate">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <button class="btn btn-primary" onclick="generateReport('weekly')">Generate Weekly Report</button>
+                    <button class="btn btn-primary" onclick="generateReport('monthly')">Generate Monthly Report</button>
+                </div>
+            </div>
+
+            <div id="generatedReport"></div>
+        </div>
+
+        <!-- Analytics Tab -->
+        <div id="analytics" class="tab-content">
+            <div class="card">
+                <div class="card-header">Analytics Dashboard</div>
+                
+                <div class="date-range">
+                    <div class="form-group">
+                        <label class="form-label">Start Date</label>
+                        <input type="date" class="form-input" id="analyticsStartDate">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">End Date</label>
+                        <input type="date" class="form-input" id="analyticsEndDate">
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="loadAnalytics()">Load Analytics</button>
+
+                <div id="analyticsContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
